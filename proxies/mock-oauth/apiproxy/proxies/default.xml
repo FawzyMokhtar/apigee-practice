@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ProxyEndpoint name="default">
+  <Description/>
+  <PreFlow name="PreFlow">
+    <Request>
+      <Step>
+        <Name>FC-Security</Name>
+      </Step>
+    </Request>
+    <Response/>
+  </PreFlow>
+  <PostFlow name="PostFlow">
+    <Request/>
+    <Response/>
+  </PostFlow>
+  <Flows>
+    <Flow name="Read">
+      <Request>
+        <Step>
+          <Name>OAuthV2-Scope-Read</Name>
+        </Step>
+        <Step>
+          <Name>RC-Mock</Name>
+        </Step>
+      </Request>
+      <Response>
+        <Step>
+          <Name>RC-Mock</Name>
+        </Step>
+        <Step>
+          <Name>AM-Cache-Header</Name>
+        </Step>
+      </Response>
+      <Condition>request.verb = "GET"</Condition>
+    </Flow>
+    <Flow name="Write">
+      <Request>
+        <Step>
+          <Name>OAuthV2-Scope-Write</Name>
+        </Step>
+        <Step>
+          <Name>JSONTP-Protect</Name>
+        </Step>
+        <Step>
+          <Name>RegexTP-Protect</Name>
+        </Step>
+      </Request>
+      <Condition>request.verb = "POST"</Condition>
+    </Flow>
+  </Flows>
+  <FaultRules>
+    <FaultRule name="threat-detected">
+      <Step>
+        <Name>AM-Err-BadRequest</Name>
+      </Step>
+      <Condition>fault.name = "ExecutionFailed" or fault.name = "ThreatDetected"</Condition>
+    </FaultRule>
+  </FaultRules>
+  <HTTPProxyConnection>
+    <BasePath>/mock-oauth</BasePath>
+    <Properties/>
+  </HTTPProxyConnection>
+  <RouteRule name="default">
+    <TargetEndpoint>default</TargetEndpoint>
+  </RouteRule>
+</ProxyEndpoint>

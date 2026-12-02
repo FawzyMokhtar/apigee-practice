@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<JSONThreatProtection continueOnError="false" enabled="true" name="JSONTP-Protect">
+  <DisplayName>JSONTP-Protect</DisplayName>
+  <Source>request</Source>
+  <ContainerDepth>3</ContainerDepth>
+  <ArrayElementCount>5</ArrayElementCount>
+  <ObjectEntryCount>10</ObjectEntryCount>
+  <ObjectEntryNameLength>30</ObjectEntryNameLength>
+  <StringValueLength>50</StringValueLength>
+</JSONThreatProtection>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<KeyValueMapOperations continueOnError="false" enabled="true" name="KVM-Get-Backend-Key" mapIdentifier="backend-config">
+  <DisplayName>KVM-Get-Backend-Key</DisplayName>
+  <Scope>environment</Scope>
+  <ExpiryTimeInSecs>60</ExpiryTimeInSecs>
+  <Get assignTo="private.backend.apikey">
+    <Key>
+      <Parameter>backend-api-key</Parameter>
+    </Key>
+  </Get>
+</KeyValueMapOperations>

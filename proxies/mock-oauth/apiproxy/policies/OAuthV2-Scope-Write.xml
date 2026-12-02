@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OAuthV2 continueOnError="false" enabled="true" name="OAuthV2-Scope-Write">
+  <DisplayName>OAuthV2-Scope-Write</DisplayName>
+  <Operation>VerifyAccessToken</Operation>
+  <Scope>write</Scope>
+</OAuthV2>

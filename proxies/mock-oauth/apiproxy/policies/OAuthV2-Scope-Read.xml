@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OAuthV2 continueOnError="false" enabled="true" name="OAuthV2-Scope-Read">
+  <DisplayName>OAuthV2-Scope-Read</DisplayName>
+  <Operation>VerifyAccessToken</Operation>
+  <Scope>read</Scope>
+</OAuthV2>

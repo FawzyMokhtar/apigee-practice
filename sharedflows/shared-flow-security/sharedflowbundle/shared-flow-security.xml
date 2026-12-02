@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<SharedFlowBundle revision="1" name="shared-flow-security">
+  <DisplayName/>
+  <Description/>
+  <CreatedAt>1796243208641</CreatedAt>
+  <LastModifiedAt>1796243485996</LastModifiedAt>
+  <SharedFlows>
+    <SharedFlow>default</SharedFlow>
+  </SharedFlows>
+  <subType>SharedFlow</subType>
+  <Policies>
+    <Policy>SA-Protect</Policy>
+    <Policy>OAuthV2-VerifyAccessToken</Policy>
+    <Policy>Q-Rate-Limit</Policy>
+  </Policies>
+</SharedFlowBundle>

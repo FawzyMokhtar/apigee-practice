@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<ResponseCache continueOnError="false" enabled="true" name="RC-Mock">
+  <DisplayName>RC-Mock</DisplayName>
+  <CacheKey>
+    <KeyFragment ref="client_id" type="string"/>
+    <KeyFragment ref="request.uri" type="string"/>
+  </CacheKey>
+  <Scope>Exclusive</Scope>
+  <ExpirySettings>
+    <TimeoutInSec>30</TimeoutInSec>
+  </ExpirySettings>
+  <ExcludeErrorResponse>true</ExcludeErrorResponse>
+</ResponseCache>

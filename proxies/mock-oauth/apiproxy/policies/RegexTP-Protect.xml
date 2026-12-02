@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<RegularExpressionProtection continueOnError="false" enabled="true" name="RegexTP-Protect">
+  <DisplayName>RegexTP-Protect</DisplayName>
+  <Source>request</Source>
+  <IgnoreUnresolvedVariables>true</IgnoreUnresolvedVariables>
+  <QueryParam name="q">
+    <Pattern>(?i)(union\s+select|or\s+1\s*=\s*1|&lt;\s*script)</Pattern>
+  </QueryParam>
+  <JSONPayload>
+    <JSONPath>
+      <Expression>$.name</Expression>
+      <Pattern>(?i)(union\s+select|or\s+1\s*=\s*1|&lt;\s*script)</Pattern>
+    </JSONPath>
+  </JSONPayload>
+</RegularExpressionProtection>

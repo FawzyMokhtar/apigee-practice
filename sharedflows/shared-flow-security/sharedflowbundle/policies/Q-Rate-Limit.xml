@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Quota continueOnError="false" enabled="true" name="Q-Rate-Limit" type="rollingwindow">
+  <DisplayName>Q-Rate-Limit</DisplayName>
+  <UseQuotaConfigInAPIProduct stepName="OAuthV2-VerifyAccessToken">
+    <DefaultConfig>
+      <Allow>1</Allow>
+      <Interval>1</Interval>
+      <TimeUnit>minute</TimeUnit>
+    </DefaultConfig>
+  </UseQuotaConfigInAPIProduct>
+  <Distributed>true</Distributed>
+  <Synchronous>true</Synchronous>
+</Quota>
