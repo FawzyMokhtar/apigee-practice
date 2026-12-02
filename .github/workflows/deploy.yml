@@ -1,0 +1,52 @@
+name: Deploy to Apigee
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "proxies/**"
+      - "sharedflows/**"
+      - "deploy.sh"
+      - ".github/workflows/deploy.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # required for Workload Identity Federation
+
+concurrency:
+  group: apigee-eval
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    env:
+      APIGEECLI_VERSION: v2.17.0
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Authenticate to Google Cloud
+        id: auth
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: ${{ vars.DEPLOY_SA }}
+          token_format: access_token
+
+      - name: Install apigeecli
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cd "$RUNNER_TEMP"
+          archive="apigeecli_${APIGEECLI_VERSION}_Linux_x86_64"
+          gh release download "$APIGEECLI_VERSION" -R apigee/apigeecli -p "$archive.zip" -p checksums.txt
+          sha256sum --ignore-missing -c checksums.txt
+          unzip -q "$archive.zip"
+          echo "$RUNNER_TEMP/$archive" >> "$GITHUB_PATH"
+
+      - name: Deploy
+        env:
+          APIGEE_TOKEN: ${{ steps.auth.outputs.access_token }}
+        run: bash deploy.sh
